@@ -1,0 +1,6 @@
+Basic product page for toilet paper
+Should be raw html and javascript
+It should have 2 hero panels for 2 products: a 24 pack of toilet paper and a 48 pack
+Hero panels should include Pricing
+There should be a selector for which product to purchase and there should be a button that finalises the purchase. This can be a no-op for now
+Should more or less look like wcag website (https://au.whogivesacrap.org/)
