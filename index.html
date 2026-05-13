@@ -99,6 +99,49 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Purchase bar */
+    .purchase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .product-select {
+      font-size: 1rem;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid #cccccc;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      appearance: none;
+      min-width: 220px;
+    }
+
+    .product-select:focus {
+      outline: none;
+      border-color: #2e7d32;
+    }
+
+    .buy-btn {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.75rem 2rem;
+      background-color: #2e7d32;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .buy-btn:hover {
+      background-color: #1b5e20;
+    }
   </style>
 </head>
 <body>
@@ -123,7 +166,13 @@
         <p class="panel-unit-price">56¢ per roll</p>
       </div>
     </section>
-    <!-- purchase bar goes here in Task 3 -->
+    <div class="purchase-bar">
+      <select class="product-select" id="product-select">
+        <option value="24">24 Pack — $14.99</option>
+        <option value="48">48 Pack — $26.99</option>
+      </select>
+      <button class="buy-btn" id="buy-btn">Buy Now</button>
+    </div>
   </main>
 
   <script>
