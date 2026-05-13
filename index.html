@@ -269,6 +269,58 @@
   </main>
 
   <script>
+    const promoInput = document.getElementById('promo-input');
+    const promoBtn = document.getElementById('promo-btn');
+    const promoMessage = document.getElementById('promo-message');
+
+    var PRODUCTS = {
+      '24': { price: 14.99, unitPrice: 0.62 },
+      '48': { price: 26.99, unitPrice: 0.56 }
+    };
+
+    function formatUnitPrice(val) {
+      return Math.round(val * 100) + '¢ per roll';
+    }
+
+    function applyDiscount() {
+      Object.keys(PRODUCTS).forEach(function(key) {
+        var orig = PRODUCTS[key];
+        var discountedPrice = (orig.price * 0.9).toFixed(2);
+        var discountedUnit = formatUnitPrice(orig.unitPrice * 0.9);
+
+        var panel = document.getElementById('panel-' + key);
+        panel.querySelector('.panel-price').textContent = '$' + discountedPrice;
+        panel.querySelector('.panel-unit-price').textContent = discountedUnit;
+
+        var option = select.querySelector('option[value="' + key + '"]');
+        option.textContent = key + ' Pack — $' + discountedPrice;
+      });
+    }
+
+    promoBtn.addEventListener('click', function() {
+      var code = promoInput.value.trim();
+      if (!code) return;
+
+      fetch('/validate-promo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: code
+      })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data.valid) {
+            applyDiscount();
+            promoInput.disabled = true;
+            promoBtn.disabled = true;
+            promoMessage.textContent = '10% discount applied';
+            promoMessage.className = 'promo-message success';
+          } else {
+            promoMessage.textContent = 'Invalid promo code';
+            promoMessage.className = 'promo-message error';
+          }
+        });
+    });
+
     const panels = document.querySelectorAll('.panel');
     const select = document.getElementById('product-select');
     const buyBtn = document.getElementById('buy-btn');
