@@ -176,7 +176,36 @@
   </main>
 
   <script>
-    // interactivity goes here in Task 4
+    const panels = document.querySelectorAll('.panel');
+    const select = document.getElementById('product-select');
+    const buyBtn = document.getElementById('buy-btn');
+
+    function selectProduct(value) {
+      panels.forEach(function(panel) {
+        if (panel.dataset.value === value) {
+          panel.classList.add('selected');
+        } else {
+          panel.classList.remove('selected');
+        }
+      });
+      select.value = value;
+    }
+
+    panels.forEach(function(panel) {
+      panel.addEventListener('click', function() {
+        selectProduct(panel.dataset.value);
+      });
+    });
+
+    select.addEventListener('change', function() {
+      selectProduct(select.value);
+    });
+
+    buyBtn.addEventListener('click', function() {
+      // intentionally empty
+    });
+
+    selectProduct('24');
   </script>
 </body>
 </html>
