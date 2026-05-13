@@ -177,6 +177,61 @@
     .buy-btn:hover {
       background-color: #0f47ff;
     }
+
+    .promo-input {
+      font-family: 'Crapcase Text', ui-sans-serif, system-ui, sans-serif;
+      font-size: 1rem;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid #cccccc;
+      border-radius: 8px;
+      background: #ffffff;
+      min-width: 160px;
+    }
+
+    .promo-input:focus {
+      outline: none;
+      border-color: #4268ff;
+    }
+
+    .promo-btn {
+      font-family: 'Crapcase Text', ui-sans-serif, system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      background-color: #ffffff;
+      color: #4268ff;
+      border: 2px solid #4268ff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .promo-btn:hover {
+      background-color: #4268ff;
+      color: #ffffff;
+    }
+
+    .promo-btn:disabled,
+    .promo-input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .promo-message {
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .promo-message.success {
+      color: #007a23;
+    }
+
+    .promo-message.error {
+      color: #c62828;
+    }
   </style>
 </head>
 <body>
@@ -202,11 +257,14 @@
       </div>
     </section>
     <div class="purchase-bar">
+      <input type="text" class="promo-input" id="promo-input" placeholder="Promo code" aria-label="Promo code" />
+      <button class="promo-btn" id="promo-btn">Apply</button>
       <select class="product-select" id="product-select">
         <option value="24">24 Pack — $14.99</option>
         <option value="48">48 Pack — $26.99</option>
       </select>
       <button class="buy-btn" id="buy-btn">Buy Now</button>
+      <p class="promo-message" id="promo-message"></p>
     </div>
   </main>
 
